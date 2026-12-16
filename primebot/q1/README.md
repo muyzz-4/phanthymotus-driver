@@ -267,6 +267,13 @@ Speak into the onboard microphone and confirm that `asr` transcribes the utteran
 Stop the card and check that `info` reports `idle`. Card registration alone does not
 start the microphone.
 
+Set `mic.publish_playback_level: true` to append a `data/json` output at
+`/<namespace>/mic/playback_level`. Each 512-sample block carries
+`{"schema":"motus.playback_level/1","timestamp":...,"rms_s16":...}`
+with Unix seconds at publication and RMS over both hardware loopback channels
+in signed 16-bit sample units. The first PCM port is unchanged. This optional
+sensor output contains no playback audio and makes no speech or motion decisions.
+
 ## Native speech with `tts`
 
 Add **PrimeBot Q1 Explorer Bundle → tts**. The card uses the Q1 vendor DDS link.
